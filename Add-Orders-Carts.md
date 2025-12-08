@@ -1,6 +1,6 @@
 # AddOrdersCarts
 
-## Descripción
+## Descripción General
 El procedimiento **ADD_ORDERS_CARTS** permite registrar ítems en el carrito de órdenes, asociando un producto y su cantidad a un cliente dentro de una compañía.  
 Es utilizado por sistemas de ventas, aplicaciones móviles y APIs que requieren construir un carrito antes de confirmar una orden final.
 
