@@ -1,47 +1,53 @@
-# Vista: `VW_API_ORDERS_CARTS`
+## Vista: `VW_API_PRODUCTS`
 
-## Descripción General
-La vista `VW_API_ORDERS_CARTS` consolida la información relacionada con los carritos de pedidos generados por los clientes. Contiene referencias a los productos seleccionados, cantidades, identificadores del cliente y metadatos adicionales. Está diseñada para consumo API, aplicaciones móviles o web, y procesos que requieren la previsualización, modificación o integración de carritos antes de convertirse en órdenes de venta.
-
----
-
-## Estructura de la Vista
-
-| Columna          | Tipo de Dato | Descripción |
-|------------------|--------------|-------------|
-| **COMPANY_CODE** | VARCHAR2(?)  | Código de la compañía a la que pertenece el carrito o la transacción. |
-| **CUSTOMER_CODE**| VARCHAR2(?)  | Identificador del cliente que creó o posee el carrito. |
-| **PRODUCT_CODE** | VARCHAR2(?)  | Código del producto añadido al carrito. |
-| **QUANTITY**     | NUMBER(?)    | Cantidad del producto registrada en el carrito. |
-| **REFERENCE**    | VARCHAR2(?)  | Referencia primaria asociada al carrito o línea del carrito. |
-| **REFERENCE2**   | VARCHAR2(?)  | Referencia secundaria para propósitos complementarios o de integración. |
-| **REFERENCE3**   | VARCHAR2(?)  | Referencia adicional para operaciones específicas del negocio. |
-| **COMMENTS**     | VARCHAR2(?)  | Comentarios ingresados por el usuario o generados por el sistema. |
-| **CREATED**      | DATE         | Fecha y hora de creación del registro en el carrito. |
+### Descripción General
+La vista **VW_API_PRODUCTS** proporciona un catálogo unificado de productos, incluyendo nombres, descripciones, precios, unidades de medida, clasificaciones y metadatos relacionados con ventas. Está diseñada para integraciones API, aplicaciones móviles/web, motores de búsqueda de productos y procesos que requieren información comercial estandarizada.
 
 ---
 
-## Propósito de la Vista
-- Proveer un punto único para recuperar el estado del carrito de compra de un cliente.
-- Facilitar integraciones con aplicaciones móviles o web para administración de carritos.
-- Permitir validaciones previas antes de la conversión del carrito en una orden final.
-- Capacitar a los módulos comerciales para análisis preliminar de intención de compra.
-- Estandarizar valores y referencias utilizadas en procesos externos de venta.
+### Estructura de la Vista
+
+| Columna                               | Tipo de Dato | Descripción |
+|----------------------------------------|--------------|-------------|
+| **COMPANY_CODE**                       | VARCHAR2(?)  | Código de la compañía a la que pertenece el producto. |
+| **PRODUCT_CODE**                       | VARCHAR2(?)  | Identificador único del producto dentro del catálogo. |
+| **PRODUCT_NAME**                       | VARCHAR2(?)  | Nombre corto o comercial del producto. |
+| **PRODUCT_LONG_NAME**                  | VARCHAR2(?)  | Nombre extendido del producto. |
+| **PRODUCT_DESCRIPTION**                | VARCHAR2(?)  | Descripción breve del producto. |
+| **INTERNAL_CODE**                      | VARCHAR2(?)  | Código interno o alternativo del producto (SKU interno). |
+| **LONG_DESCRIPTION**                   | VARCHAR2(?)  | Descripción larga detallada del producto. |
+| **IMAGE_MAIN_URL**                     | VARCHAR2(?)  | URL principal de la imagen asociada al producto. |
+| **SALES_USAGE**                        | VARCHAR2(?)  | Uso o clasificación de ventas asignada al producto (ej.: consumo, inventario, servicio). |
+| **SALES_MAIN_PRICE**                   | NUMBER(?)    | Precio principal de venta del producto. |
+| **SALES_MAIN_UNIT_OF_MEASUREMENT**     | VARCHAR2(?)  | Unidad de medida principal aplicada a ventas (ej.: UND, KG, LT). |
+| **SALES_CATEGORY_ID**                  | NUMBER(?)    | Identificador de la categoría de ventas a la que pertenece el producto. |
 
 ---
 
-## Ejemplo de Consulta
+### Propósito de la Vista
+- Proveer un catálogo estandarizado y completo para motores de consulta de productos.
+- Reducir la complejidad de consultas directas al modelo transaccional del ERP.
+- Facilitar integraciones de comercio electrónico, ventas móviles y sistemas externos.
+- Servir como base para módulos de inventario, promociones, sugerencias y recomendadores.
+- Exponer imágenes, precios y clasificaciones de forma lista para consumo API.
+
+---
+
+### Ejemplo de Consulta
 ```sql
 SELECT
     COMPANY_CODE,
-    CUSTOMER_CODE,
     PRODUCT_CODE,
-    QUANTITY,
-    REFERENCE,
-    REFERENCE2,
-    REFERENCE3,
-    COMMENTS,
-    CREATED
-FROM VW_API_ORDERS_CARTS
-WHERE CUSTOMER_CODE = 'CUST001'
-ORDER BY CREATED DESC;
+    PRODUCT_NAME,
+    PRODUCT_LONG_NAME,
+    PRODUCT_DESCRIPTION,
+    INTERNAL_CODE,
+    LONG_DESCRIPTION,
+    IMAGE_MAIN_URL,
+    SALES_USAGE,
+    SALES_MAIN_PRICE,
+    SALES_MAIN_UNIT_OF_MEASUREMENT,
+    SALES_CATEGORY_ID
+FROM VW_API_PRODUCTS
+WHERE COMPANY_CODE = '001'
+  AND SALES_CATEGORY_ID = 10;
