@@ -1,10 +1,8 @@
 # AddOrdersFromCarts
 
 ## Descripción General
-El procedimiento **ADD_ORDERS_FROM_CARTS** crea una nueva orden basada en los productos previamente activados en el carrito de un cliente.  
-Solo los ítems marcados como listos para ordenar (por ejemplo, mediante **CHECK_ORDERS_CARTS**) son procesados para generar la orden final.
-
-El procedimiento devuelve el identificador de la orden creada a través del parámetro **OUT_ORDER_ID**, el cual se utiliza luego para confirmar, consultar o mostrar el detalle de la orden.
+El procedimiento **ADD_ORDERS_FROM_CARTS** crea una nueva orden a partir de los productos que están actualmente activados en el carrito de un cliente.  
+Este proceso permite definir la fuente del precio aplicado al generar la orden mediante el parámetro **P_PRICE_SOURCE**.
 
 ---
 
@@ -15,29 +13,41 @@ El procedimiento devuelve el identificador de la orden creada a través del par�
 
 ## Parámetros
 
-| Parámetro            | Tipo     | Descripción |
-|----------------------|----------|-------------|
-| **P_COMPANY_CODE**   | IN       | Código de la compañía. |
-| **P_CUSTOMER_CODE**  | IN       | Identificador del cliente. |
-| **OUT_ORDER_ID**     | OUT      | ID generado para la nueva orden. |
+| Parámetro            | Tipo     | Dirección | Descripción |
+|----------------------|----------|-----------|-------------|
+| **P_COMPANY_CODE**   | IN       | IN        | Código de la compañía. |
+| **P_CUSTOMER_CODE**  | IN       | IN        | Identificador del cliente. |
+| **OUT_ORDER_ID**     | OUT      | OUT       | ID generado para la nueva orden. |
+| **P_PRICE_SOURCE**   | IN       | IN        | Fuente de precios para la orden. Valor por defecto: `'M'`. |
 
 ---
 
-## Comportamiento
+## Valores Permitidos para `P_PRICE_SOURCE`
 
-1. Valida la compañía y el cliente.  
-2. Obtiene todos los productos del carrito del cliente que estén **activados** para ordenar.  
-3. Crea un nuevo registro en la tabla de órdenes.  
-4. Inserta cada ítem seleccionado del carrito en el detalle de la orden.  
-5. Retorna el identificador de la orden creada mediante **OUT_ORDER_ID**.  
-6. (Opcional según implementación) Limpia o marca como procesados los ítems del carrito.  
+| Valor | Descripción |
+|-------|-------------|
+| **M** | Aplica el **precio estándar** del producto. |
+| **P** | Aplica **precios sugeridos por otros vendedores**. |
+| **O** | Aplica **precios de ofertas**. |
+| **N** | **No aplica precio**, dejando el precio en nulo o según reglas del sistema. |
 
-Este procedimiento representa el paso final antes del checkout completo.
+---
+
+## Comportamiento del Procedimiento
+
+1. Valida la existencia de la compañía y del cliente.  
+2. Recupera los productos activados en el carrito del cliente.  
+3. Determina el precio de cada producto según el valor de **P_PRICE_SOURCE**.  
+4. Crea una nueva orden y genera un encabezado de la misma.  
+5. Inserta cada producto activado como detalle de la orden.  
+6. Devuelve el ID de la orden creada a través de **OUT_ORDER_ID**.  
+7. (Opcional) Limpia o marca como procesados los ítems del carrito.
 
 ---
 
 ## Ejemplo de Llamada (PL/SQL)
 
+### Usando la fuente de precios por defecto (`'M'`)
 ```sql
 DECLARE
     V_ORDER_ID NUMBER;
