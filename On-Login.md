@@ -33,6 +33,16 @@ Valida credenciales, identifica la plataforma desde la cual se realiza el login 
 
 ---
 
+## Valores Posibles de `OUT_LOGIN_RESULT_TYPE`
+
+| Valor | Significado |
+|-------|-------------|
+| **S** | Login correcto. |
+| **L** | Usuario bloqueado. |
+| **I** | Credenciales inválidas. |
+
+---
+
 ## Estructura del Valor Retornado (`OUT_LOGIN_RESULT_VALUE`)
 El procedimiento retorna un JSON con la información del usuario autenticado, generado mediante:
 
