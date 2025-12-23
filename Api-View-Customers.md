@@ -54,3 +54,27 @@ SELECT
     POSTAL_CODE
 FROM VW_API_CUSTOMERS
 WHERE IS_DEMO = 'N';
+
+## Modelo C# – `CustomerModel`
+
+```cs
+public class CustomerModel
+{
+    public string CompanyCode { get; set; }
+    public string Color { get; set; }
+    public string Address { get; set; }
+    public string Rnc { get; set; }
+    public string Name { get; set; }
+    public string Phone { get; set; }
+    public bool IsDemo { get; set; }
+
+    public string CountryName { get; set; }
+    public string CityName { get; set; }
+    public string CountryIso3 { get; set; }
+    public string CountryIso2 { get; set; }
+    public string CountryEmoji { get; set; }
+    public string CountryEmojiU { get; set; }
+    public string CountryCode { get; set; }
+    public string PostalCode { get; set; }
+}
+
