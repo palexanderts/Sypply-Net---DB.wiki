@@ -21,6 +21,8 @@ La vista **VW_API_PRODUCTS** proporciona un catálogo unificado de productos, in
 | **SALES_MAIN_PRICE**                   | NUMBER(?)    | Precio principal de venta del producto. |
 | **SALES_MAIN_UNIT_OF_MEASUREMENT**     | VARCHAR2(?)  | Unidad de medida principal aplicada a ventas (ej.: UND, KG, LT). |
 | **SALES_CATEGORY_ID**                  | NUMBER(?)    | Identificador de la categoría de ventas a la que pertenece el producto. |
+| **IMAGE_MIN_URL**                      | VARCHAR2(?)  | URL de la imagen en miniatura asociada al producto. |
+
 
 ---
 
