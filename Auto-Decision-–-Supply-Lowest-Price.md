@@ -1,4 +1,4 @@
-# Vista: `VW_AUTO_DEC_SUPPLY_LOWEST_PRICE`
+# `VW_AUTO_DEC_SUPPLY_LOWEST_PRICE`
 
 ## Descripción General
 La vista `VW_AUTO_DEC_SUPPLY_LOWEST_PRICE` consolida la información necesaria para la **toma automática de decisiones de abastecimiento**, enfocándose en la **selección del proveedor con el precio más bajo** para un producto específico dentro de una orden.  
