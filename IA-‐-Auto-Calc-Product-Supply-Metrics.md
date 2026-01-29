@@ -3,7 +3,7 @@
 ## Descripción General
 El procedimiento **IA_APPLY_AUTO_CALC_PRODUCTS_SUPPLY_METRICS** ejecuta el cálculo automático de métricas de abastecimiento por producto, utilizando información histórica de órdenes para generar indicadores estadísticos y operativos que apoyan la toma de decisiones de inventario y compras.
 
-Este proceso es utilizado por el motor de **Supply Analytics / Auto Decision**, alimentando vistas analíticas y reglas automáticas relacionadas con variabilidad, tendencias, frecuencia y cantidad óptima de pedido (EOQ).
+Este proceso es utilizado por el motor de **JOB_IA_PRODUCTS_SUPPLY_METRICS**, alimentando vistas analíticas y reglas automáticas relacionadas con variabilidad, tendencias, frecuencia y cantidad óptima de pedido (EOQ).
 
 ---
 
